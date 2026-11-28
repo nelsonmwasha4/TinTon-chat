@@ -3,6 +3,52 @@ import { useState, useEffect } from 'react';
 import type { ReactElement, ChangeEvent, KeyboardEvent } from 'react';
 import { hifadhiKumbukumbu, kumbukaKilaKitu, juaLugha, jibuKwaLugha, tafutaKwenyeKamusi } from '../ai/brain';
 
+// ===== ONGEZO MPYA 1 - AI WAKIONGEA WENYEWE - TIMU - IMEONGEZWA TU, HAIKUFUTA YA KWAKO =====
+export type UjumbeWaTimu = { kutoka: string; kwenda: string; ujumbe: string; muda: string };
+
+function tumaUjumbeKwaAgent(kutoka: string, kwenda: string, ujumbe: string): void {
+  const mazungumzo: UjumbeWaTimu[] = JSON.parse(localStorage.getItem('tinton_team_chat') || '[]');
+  mazungumzo.push({ kutoka, kwenda, ujumbe, muda: new Date().toLocaleTimeString() });
+  localStorage.setItem('tinton_team_chat', JSON.stringify(mazungumzo));
+}
+
+function somaMazungumzoYaTimu(): UjumbeWaTimu[] {
+  return JSON.parse(localStorage.getItem('tinton_team_chat') || '[]');
+}
+
+function leaderAnagawiaKazi(ujumbeWaMtumiaji: string): string[] {
+  const kazi: string[] = [];
+  const chini = ujumbeWaMtumiaji.toLowerCase();
+  if (chini.includes('uza') || chini.includes('nunua') || chini.includes('soko') || chini.includes('market')) kazi.push('Market AI');
+  if (chini.includes('pesa') || chini.includes('balance') || chini.includes('nina') || chini.includes('tumia') || /\d/.test(chini)) kazi.push('Accountant AI');
+  if (chini.includes('jinsi') || chini.includes('elekeza') || chini.includes('how') || chini.includes('tumia')) kazi.push('Guide AI');
+  if (chini.includes('mambo') || chini.includes('sasa') || chini.includes('hello') || chini.includes('ongea')) kazi.push('Chat AI');
+  return kazi;
+}
+
+function accountantAnamjibuMarket(balance: number, bei: number): string {
+  if (balance >= bei) {
+    tumaUjumbeKwaAgent('Accountant AI', 'Market AI', `Balance ni ${balance}, inatosha kwa bei ${bei}. Ruhusu mauzo!`);
+    return `Nimeongea na Accountant AI, amesema Balance yako Tsh ${balance} inatosha, unaweza kuuza!`;
+  } else {
+    tumaUjumbeKwaAgent('Accountant AI', 'Market AI', `Balance ni ${balance}, haitoshi kwa bei ${bei}. Mzuie!`);
+    return `Nimeongea na Accountant AI, amesema Balance yako Tsh ${balance} haitoshi kwa bei ${bei}. Ongeza pesa kwanza!`;
+  }
+}
+
+function marketAnamwulizaGuide(bidhaa: string): string {
+  tumaUjumbeKwaAgent('Market AI', 'Guide AI', `Mteja anataka kuuza ${bidhaa}, nimwelekeze vipi?`);
+  tumaUjumbeKwaAgent('Guide AI', 'Market AI', `Mwambie aende Market Page, abonyeze "Weka Bidhaa", aandike ${bidhaa} na bei yake.`);
+  return `Nimeongea na Guide AI, ameniambia nikuelekeze: Nenda Market Page, bonyeza "Weka Bidhaa", andika ${bidhaa} na bei yake.`;
+}
+
+function chatAnamwulizaLeader(swali: string): string {
+  tumaUjumbeKwaAgent('Chat AI', 'Leader AI', `Mteja anauliza: "${swali}", nimpe nani?`);
+  tumaUjumbeKwaAgent('Leader AI', 'Chat AI', `Mpe Accountant AI kama ni pesa, Market AI kama ni soko, Guide AI kama ni mwongozo.`);
+  return `Nimeongea na Leader AI, ameniambia nikusaidie hivi:`;
+}
+// ===== MWISHO WA ONGEZO MPYA 1 - SASA CODE YAKO YA ZAMANI INAANZA - YOTE IPO =====
+
 type Mongezi = { wewe?: string; ai?: string };
 
 type AgentInfo = {
@@ -31,11 +77,15 @@ export default function Agents(): ReactElement {
   const [balance, setBalance] = useState<number>(() => {
     return Number(localStorage.getItem('tinton_balance') || '0');
   });
+  // ===== ONGEZO MPYA 2 - STATE MOJA TU MPYA IMEONGEZWA, ZINGINE ZOTE ZAKO ZIPO =====
+  const [mazungumzoYaTimu, setMazungumzoYaTimu] = useState<UjumbeWaTimu[]>([]);
 
   // AGENT ANAKUKUMBUKA AKIFUNGUA
   useEffect(() => {
     const jina = localStorage.getItem('tinton_jina') || 'Rafiki';
     const zamani = kumbukaKilaKitu();
+    // ===== ONGEZO MPYA 3 - MSTARI MMOJA TU IMEONGEZWA HAPA =====
+    setMazungumzoYaTimu(somaMazungumzoYaTimu());
     if (zamani.length > 0) {
       setMazungumzo([{ ai: `Karibu tena, ${jina}! Mimi ni ${agent}. Nimekukumbuka! Tuliongea kuhusu: "${zamani[zamani.length - 1].kitu}". Tuendelee!` }]);
     } else {
@@ -111,8 +161,28 @@ export default function Agents(): ReactElement {
     if (!ujumbe) return;
     const lugha = juaLugha(ujumbe);
     hifadhiKumbukumbu(localStorage.getItem('tinton_jina') || 'Mgeni', ujumbe);
-    const jibu = jibuLaAgent(ujumbe.toLowerCase(), lugha, ujumbe);
+    // ===== ONGEZO MPYA 4 - TIMU INAONGEA KWANZA, KISHA CODE YAKO YA ZAMANI INAENDELEA - HAIKUFUTIKA =====
+    const timu = leaderAnagawiaKazi(ujumbe);
+    let jibuLaTimu = '';
+    if (timu.length > 0) {
+      tumaUjumbeKwaAgent('Leader AI', timu.join(' + '), `Mteja amesema: "${ujumbe}". Msaidieni!`);
+      tumaUjumbeKwaAgent(timu[0], 'Leader AI', `Sawa Kiongozi, nimempokea, namshughulikia sasa!`);
+    }
+    if (ujumbe.toLowerCase().includes('uza') || ujumbe.toLowerCase().includes('sell')) {
+      const namba = ujumbe.match(/\d+/);
+      const bei = namba ? Number(namba[0]) : 0;
+      const jibuAccountant = accountantAnamjibuMarket(balance, bei);
+      const jibuGuide = marketAnamwulizaGuide(ujumbe);
+      jibuLaTimu = `${jibuAccountant} ${jibuGuide}`;
+    } else if (agent === 'Chat AI') {
+      const jibuLeader = chatAnamwulizaLeader(ujumbe);
+      jibuLaTimu = `${jibuLeader} ${jibuKwaLugha(lugha, `Nimekuelewa: "${ujumbe}".`, `I understand: "${ujumbe}".`)}`;
+    }
+    // CODE YAKO YA ZAMANI INAENDELEA HAPA - KAMA TIMU HAIKUJIBU, JIBU LA ZAMANI LINATUMIKA
+    const jibu = jibuLaTimu || jibuLaAgent(ujumbe.toLowerCase(), lugha, ujumbe);
     setMazungumzo([...mazungumzo, { wewe: ujumbe }, { ai: jibu }]);
+    // ===== ONGEZO MPYA 5 - MSTARI MMOJA TU IMEONGEZWA =====
+    setMazungumzoYaTimu(somaMazungumzoYaTimu());
     setUjumbe('');
   };
 
@@ -149,6 +219,18 @@ export default function Agents(): ReactElement {
         ))}
       </div>
 
+      {/* ===== ONGEZO MPYA 6 - BOX YA KUONA AGENTS WAKIONGEA WENYEWE - IMEONGEZWA TU, YA KWAKO IKOPO JUU ===== */}
+      {mazungumzoYaTimu.length > 0 && (
+        <div style={{ backgroundColor: BLACK, padding: '12px', borderRadius: '12px', marginTop: '12px' }}>
+          <h4 style={{ color: WHITE, margin: '0 0 8px 0' }}>👀 Agents Wanaongea Wenyewe Kukumsaidia:</h4>
+          {mazungumzoYaTimu.slice(-4).map((m: UjumbeWaTimu, i: number) => (
+            <p key={i} style={{ color: WHITE, fontSize: '13px', margin: '4px 0' }}>
+              <b>{m.kutoka}</b> → <b>{m.kwenda}</b>: {m.ujumbe}
+            </p>
+          ))}
+        </div>
+      )}
+
       <div style={{ display: 'flex', gap: '5px', marginTop: '10px' }}>
         <input value={ujumbe} onChange={(e: ChangeEvent<HTMLInputElement>) => setUjumbe(e.target.value)} onKeyDown={(e: KeyboardEvent<HTMLInputElement>) => { if (e.key === 'Enter') tuma(); }} placeholder={`Andika kwa ${agent}... Kiswahili au Kiingereza`} style={{ flex: 1, padding: '12px', borderRadius: '10px', border: `1px solid ${BLACK}` }} />
         <button onClick={tuma} style={{ backgroundColor: GREEN, color: WHITE, padding: '12px 20px', borderRadius: '10px', border: 'none', fontWeight: 'bold' }}>Tuma</button>
@@ -157,4 +239,4 @@ export default function Agents(): ReactElement {
       <p style={{ color: BLACK, fontSize: '12px', marginTop: '10px', textAlign: 'center' }}>Agents wote wanasoma TinTon Kamusi na wanakumbuka kila unachowaambia.</p>
     </div>
   );
-}
+                       }
