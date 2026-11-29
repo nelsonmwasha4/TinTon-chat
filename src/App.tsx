@@ -1,55 +1,34 @@
-import { useState } from "react";
-import HomePage from "./pages/Home";
-import ChatPage from "./pages/Chat";
-import GroupPage from "./pages/Group";
-import LivePage from "./pages/Live";
-import ProfilePage from "./pages/Profile";
-import SettingsPage from "./pages/Settings";
-
-const COLORS = {
-  brand: "#16a34a",
-};
-
-const translations: any = {
-  sw: { home: "Nyumbani", chat: "Chat", group: "Group", live: "Live", profile: "Profile", settings: "Mipangilio" },
-  en: { home: "Home", chat: "Chat", group: "Group", live: "Live", profile: "Profile", settings: "Settings" },
-};
-
-type Lang = "sw" | "en";
-
-export default function App() {
-  const [lang, setLang] = useState<Lang>("sw");
-  const t = translations[lang];
-  const [tab, setTab] = useState("home");
-
+// src/App.tsx - TINTON KAMILI
+import { useState } from 'react';
+import type { ReactElement } from 'react';
+import Home from './pages/Home';
+import Agents from './pages/Agents';
+import Market from './pages/Market';
+import Live from './pages/Live';
+import Profile from './pages/Profile';
+import Admin from './pages/Admin';
+const GREEN = '#00A651'; const WHITE = '#FFFFFF'; const BLACK = '#000000';
+type Page = 'home' | 'agents' | 'market' | 'live' | 'profile' | 'admin';
+export default function App(): ReactElement {
+  const [page, setPage] = useState<Page>('home');
+  const btn = (a: boolean) => ({ backgroundColor: a ? GREEN : WHITE, color: a ? WHITE : BLACK, border: `2px solid ${GREEN}`, padding: '8px 6px', borderRadius: '18px', fontWeight: 'bold' as const, fontSize: '11px', cursor: 'pointer', flex: 1 });
   return (
-    <div style={{ maxWidth: 480, margin: "0 auto", background: "white", minHeight: "100vh", paddingBottom: 70 }}>
-      {/* HEADER - Nyeupe, Jina Kijani - KAMA MWANZO */}
-      <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", padding: "12px 16px" }}>
-        {/* JINA LA APP - KIJANI */}
-        <b style={{ fontSize: 22, color: COLORS.brand }}>TinTon 🇹🇿</b>
-        <div style={{ display: "flex", gap: 6 }}>
-          <button onClick={() => setLang("sw")} style={{ padding: "5px 12px", borderRadius: 20, background: lang === "sw" ? "#16a34a" : "#eee", color: lang === "sw" ? "white" : "black", border: "none" }}>SW</button>
-          <button onClick={() => setLang("en")} style={{ padding: "5px 12px", borderRadius: 20, background: lang === "en" ? "#16a34a" : "#eee", color: lang === "en" ? "white" : "black", border: "none" }}>EN</button>
-        </div>
+    <div style={{ backgroundColor: WHITE, color: BLACK, minHeight: '100vh', fontFamily: 'sans-serif' }}>
+      <div style={{ backgroundColor: GREEN, padding: '15px', textAlign: 'center', position: 'sticky', top: 0, zIndex: 10 }}>
+        <h1 style={{ color: WHITE, margin: 0, fontSize: '24px' }}>🇹🇿 TinTon</h1>
+        <p style={{ color: WHITE, margin: '2px 0 0 0', fontSize: '12px' }}>Tanzania + Tone - Uwe BOSS Kidigitali!</p>
       </div>
-
-      {tab === "home" && <HomePage lang={lang} />}
-      {tab === "chat" && <ChatPage lang={lang} />}
-      {tab === "group" && <GroupPage lang={lang} />}
-      {tab === "live" && <LivePage lang={lang} />}
-      {tab === "profile" && <ProfilePage lang={lang} />}
-      {tab === "settings" && <SettingsPage lang={lang} />}
-
-      {/* MENU CHINI - Nyeupe, Iliyochaguliwa ni Kijani */}
-      <div style={{ position: "fixed", bottom: 0, left: 0, right: 0, maxWidth: 480, margin: "0 auto", display: "flex", justifyContent: "space-around", background: "white", borderTop: "1px solid #eee", padding: "8px 0" }}>
-        <button onClick={() => setTab("home")} style={{ background: "none", border: "none", color: tab === "home" ? "#16a34a" : "#888", fontWeight: tab === "home" ? "bold" : "normal" }}>🏠<br />{t.home}</button>
-        <button onClick={() => setTab("chat")} style={{ background: "none", border: "none", color: tab === "chat" ? "#16a34a" : "#888", fontWeight: tab === "chat" ? "bold" : "normal" }}>💬<br />{t.chat}</button>
-        <button onClick={() => setTab("group")} style={{ background: "none", border: "none", color: tab === "group" ? "#16a34a" : "#888", fontWeight: tab === "group" ? "bold" : "normal" }}>👥<br />{t.group}</button>
-        <button onClick={() => setTab("live")} style={{ background: "none", border: "none", color: tab === "live" ? "#16a34a" : "#888", fontWeight: tab === "live" ? "bold" : "normal" }}>🎥<br />{t.live}</button>
-        <button onClick={() => setTab("profile")} style={{ background: "none", border: "none", color: tab === "profile" ? "#16a34a" : "#888", fontWeight: tab === "profile" ? "bold" : "normal" }}>👤<br />{t.profile}</button>
-        <button onClick={() => setTab("settings")} style={{ background: "none", border: "none", color: tab === "settings" ? "#16a34a" : "#888", fontWeight: tab === "settings" ? "bold" : "normal" }}>⚙️<br />{t.settings}</button>
+      <div style={{ paddingBottom: '90px' }}>
+        {page === 'home' && <Home />}{page === 'agents' && <Agents />}{page === 'market' && <Market />}{page === 'live' && <Live />}{page === 'profile' && <Profile />}{page === 'admin' && <Admin />}
+      </div>
+      <div style={{ position: 'fixed', bottom: 0, left: 0, right: 0, backgroundColor: WHITE, borderTop: `3px solid ${GREEN}`, padding: '8px', display: 'flex', gap: '4px' }}>
+        <button onClick={() => setPage('home')} style={btn(page === 'home')}>🏠 Home</button>
+        <button onClick={() => setPage('agents')} style={btn(page === 'agents')}>🤖 Agents</button>
+        <button onClick={() => setPage('market')} style={btn(page === 'market')}>🛒 Market</button>
+        <button onClick={() => setPage('live')} style={btn(page === 'live')}>🔴 Live</button>
+        <button onClick={() => setPage('profile')} style={btn(page === 'profile')}>👤 Profile</button>
+        <button onClick={() => setPage('admin')} style={btn(page === 'admin')}>👑 Admin</button>
       </div>
     </div>
   );
-            }
+        }
