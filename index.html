@@ -3,31 +3,69 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>TinTon 🇹🇿</title>
+<title>TinTon</title>
 <style>
 *{margin:0;padding:0;box-sizing:border-box;font-family:system-ui}
-body{background:#f5f5f5;overflow-x:hidden;padding-bottom:95px}
-.top{background:#00A651;padding:16px;color:#fff;position:sticky;top:0;z-index:10}
+body{background:#f5f5f5;overflow-x:hidden}
+.top{background:#00A651;padding:16px;color:#fff}
 .topRow{display:flex;gap:6px;margin-top:8px}
 .topRow button{flex:1;background:#eee;border:none;padding:10px;border-radius:10px;font-weight:bold}
-.topRow button.active{background:#fff;color:#00A651}
 .page{display:none;padding:16px}.page.active{display:block}
 .card{background:#fff;padding:14px;border-radius:12px;margin-bottom:10px;box-shadow:0 1px 5px #ddd}
 .btn{background:#00A651;color:#fff;border:none;padding:14px;border-radius:10px;font-weight:bold;width:100%;margin-top:8px;font-size:16px}
-.btn2{background:#eee;border:none;padding:10px;border-radius:10px;font-weight:bold;flex:1}
-.flex{display:flex;gap:8px;margin-top:12px}
-.balance{background:#00A651;color:#fff;padding:24px;border-radius:16px;text-align:center}
-input,textarea{width:100%;padding:14px;border-radius:12px;border:1px solid #ddd;margin-top:8px;font-size:15px}
+input{width:100%;padding:14px;border-radius:12px;border:1px solid #ddd;margin-top:8px;font-size:15px}
 .nav{position:fixed;bottom:0;left:0;right:0;background:#fff;display:flex;padding:10px;border-top:1px solid #ddd;gap:6px;z-index:999}
 .nav button{flex:1;background:#eee;border:none;padding:10px;border-radius:10px;font-weight:bold}
 .nav button.active{background:#00A651;color:#fff}
 .loginWrap{background:#00A651;min-height:100vh;padding:30px 20px;color:#fff;text-align:center}
 .loginBox{background:#fff;color:#333;border-radius:20px;padding:22px;margin-top:20px;text-align:left}
 </style>
+<script>
+function tumaCode(){
+  alert('Button Inafanya Kazi! ✅');
+  var phone = document.getElementById('phoneInput').value;
+  var name = document.getElementById('nameInput').value;
+  if(!name) name = 'Nelson';
+  if(!phone || phone.length < 10){ alert('Weka namba sahihi!'); return; }
+  window.myName = name;
+  window.myPhone = phone;
+  document.getElementById('showPhone').innerText = phone;
+  document.getElementById('step1').style.display = 'none';
+  document.getElementById('step2').style.display = 'block';
+  alert('Code yako ni: 123456');
+}
+function thibitisha(){
+  var code = document.getElementById('otpInput').value;
+  if(code !== '123456'){ alert('Code sio sahihi! Andika 123456'); return; }
+  document.getElementById('loginPage').style.display = 'none';
+  document.getElementById('appMain').style.display = 'block';
+  document.getElementById('userNameTop').innerText = window.myName;
+  document.getElementById('userPhoneTop').innerText = window.myPhone;
+  document.getElementById('profileName').innerText = window.myName;
+  document.getElementById('profilePhone').innerText = window.myPhone;
+  alert('Karibu ' + window.myName + '!');
+}
+function rudiNyuma(){
+  document.getElementById('step1').style.display = 'block';
+  document.getElementById('step2').style.display = 'none';
+}
+function goPage(id){
+  var pages = document.getElementsByClassName('page');
+  for(var i=0;i<pages.length;i++){ pages[i].style.display='none'; pages[i].classList.remove('active'); }
+  var el = document.getElementById(id);
+  el.style.display='block'; el.classList.add('active');
+  window.scrollTo(0,0);
+}
+function toka(){
+  document.getElementById('appMain').style.display='none';
+  document.getElementById('loginPage').style.display='block';
+  document.getElementById('step1').style.display='block';
+  document.getElementById('step2').style.display='none';
+}
+</script>
 </head>
 <body>
 
-<!-- LOGIN -->
 <div id="loginPage">
 <div class="loginWrap">
 <h1 style="font-size:36px">TinTon 🇹🇿</h1>
@@ -37,48 +75,49 @@ input,textarea{width:100%;padding:14px;border-radius:12px;border:1px solid #ddd;
 <h2>Ingia Na Namba Ya Simu 📱</h2>
 <p style="color:#666;font-size:13px;margin:6px 0">Tutakutumia Code ya kuthibitisha</p>
 <b>Namba Ya Simu</b>
-<input id="phoneInput" placeholder="+255 7XX XXX XXX" value="+255 ">
-<input id="nameInput" placeholder="Jina Lako - Mf: Nelson">
-<button class="btn" id="btnSendCode" type="button">Tuma Code ➡️</button>
-<p style="font-size:12px;color:#888;text-align:center;margin-top:8px">Kwa kujaribu: Code ni <b>123456</b></p>
+<input id="phoneInput" value="+255 707236117">
+<input id="nameInput" value="Nelson Mwasha">
+<button class="btn" onclick="tumaCode()">Tuma Code ➡️</button>
+<p style="font-size:12px;text-align:center;margin-top:8px">Code ni <b>123456</b></p>
 </div>
 <div id="step2" style="display:none">
 <h2>Weka Code 🔐</h2>
-<p style="color:#666;font-size:13px;margin:6px 0">Tumekutumia SMS kwenye <b id="showPhone"></b></p>
-<input id="otpInput" placeholder="Weka Code - 123456" inputmode="numeric">
-<button class="btn" id="btnVerify" type="button">Thibitisha Na Ingia ✅</button>
-<button class="btn" id="btnBack" type="button" style="background:#eee;color:#333">↩ Badilisha Namba</button>
+<p>Tumekutumia SMS kwenye <b id="showPhone"></b></p>
+<input id="otpInput" placeholder="123456">
+<button class="btn" onclick="thibitisha()">Thibitisha Na Ingia ✅</button>
+<button class="btn" style="background:#eee;color:#333" onclick="rudiNyuma()">↩ Badilisha Namba</button>
 </div>
 </div>
-<p style="font-size:12px;margin-top:16px">Kwa kuendelea unakubali Masharti ya TinTon</p>
 </div>
 </div>
 
-<!-- APP -->
-<div id="appMain" style="display:none">
+<div id="appMain" style="display:none;padding-bottom:90px">
 <div class="top">
 <h1>TinTon 🇹🇿</h1>
-<p>Karibu TinTon, <span id="userNameTop">Nelson</span>! 👋 - <span id="userPhoneTop"></span></p>
+<p>Karibu <span id="userNameTop">Nelson</span>! - <span id="userPhoneTop"></span></p>
 <div class="topRow">
-<button id="btn-market" type="button">Market 🛒</button>
-<button id="btn-live" type="button">Live 🔴</button>
-<button id="btn-balance" type="button">Balance 💰</button>
-<button id="btn-profile" type="button">Profile 👤</button>
+<button onclick="goPage('market')">Market 🛒</button>
+<button onclick="goPage('live')">Live 🔴</button>
+<button onclick="goPage('balance')">Balance 💰</button>
+<button onclick="goPage('profile')">Profile 👤</button>
 </div>
 </div>
-
-<div id="home" class="page active">
-<div class="card"><h3>Karibu TinTon V2 🎉</h3><p>Umeingia na namba yako!</p><button class="btn" type="button" onclick="goPage('chats')">Anza Kuchat 💬</button></div>
-<div class="card"><h3>🔥 Zinazotrend</h3><p>1. Simba vs Yanga<br>2. Diamond - Wimbo Mpya<br>3. Ajira Mpya Arusha</p></div>
+<div id="home" class="page active"><div class="card"><h3>Karibu TinTon 🎉</h3><p>Umeingia!</p><button class="btn" onclick="goPage('chats')">Anza Kuchat 💬</button></div><div class="card"><h3>🔥 Zinazotrend</h3><p>1. Simba vs Yanga<br>2. Diamond Mpya</p></div></div>
+<div id="chats" class="page"><h2>Chats 💬</h2><div class="card"><b>Nelson Mwasha</b> ● Online</div><div class="card"><b>TinTon Group</b> ● Online</div><button class="btn" onclick="goPage('agents')">Chat na AI 🤖</button></div>
+<div id="groups" class="page"><h2>Groups 👥</h2><div class="card"><b>Wajasiriamali Arusha</b><p>120 Members</p><button class="btn" onclick="goPage('chats')">Jiunge</button></div></div>
+<div id="agents" class="page"><h2>AI 🤖</h2><div class="card"><b>AI Msaidizi</b><p>Niulize chochote!</p></div></div>
+<div id="market" class="page"><h2>Market 🛒</h2><div class="card"><b>📱 Samsung A15</b><p>TSh 320,000</p><button class="btn">Nunua Sasa</button></div></div>
+<div id="live" class="page"><h2>Live 🔴</h2><div class="card" style="background:#000;color:#fff"><b>Nelson - Live!</b><p>Watu 1.2k</p></div></div>
+<div id="profile" class="page"><div style="text-align:center"><h2 id="profileName">Nelson</h2><p id="profilePhone">+255 ...</p></div><div class="card"><b>⭐ Level:</b> Gold</div><button class="btn" onclick="goPage('settings')">Settings ⚙️</button><button class="btn" style="background:#ff3b30" onclick="toka()">Toka 🚪</button></div>
+<div id="settings" class="page"><h2>Settings ⚙️</h2><div class="card">Lugha: Kiswahili</div><button class="btn" onclick="goPage('profile')">Rudi Profile</button></div>
+<div id="balance" class="page"><h2 style="text-align:center">Balance 💰</h2><div class="card" style="background:#00A651;color:#fff;text-align:center"><h1>TSh 12,500</h1></div></div>
+<div class="nav">
+<button class="active" onclick="goPage('home')">🏠 Home</button>
+<button onclick="goPage('chats')">💬 Chats</button>
+<button onclick="goPage('groups')">👥 Groups</button>
+<button onclick="goPage('agents')">🤖 AI</button>
+<button onclick="goPage('settings')">⚙️</button>
 </div>
-<div id="chats" class="page"><h2>Chats 💬</h2>
-<div class="card"><b>Nelson Mwasha</b> - <span style="color:#00A651">● Online</span></div>
-<div class="card"><b>TinTon Group</b> - <span style="color:#00A651">● Online</span></div>
-<div class="card"><b>Mama Ntilie</b> - <span style="color:#00A651">● Online</span></div>
-<button class="btn" type="button" onclick="goPage('agents')">Chat na AI 🤖</button></div>
-<div id="groups" class="page"><h2>Groups 👥</h2>
-<div class="card"><b>Wajasiriamali Arusha</b><p>120 Members</p><button class="btn" type="button" onclick="goPage('chats')">Jiunge</button></div>
-<div class="card"><b>Wakulima Tanzania</b><p>165 Members</p><button class="btn" type="button" onclick="goPage('chats')">Jiunge</button></div></div>
-<div id="agents" class="page"><h2>TinTon AI 🤖</h2><div class="card"><b>AI Msaidizi</b><p>Niulize chochote!</p></div><textarea placeholder="Andika swali..."></textarea><button class="btn" type="button">Uliza AI</button></div>
-<div id="market" class="page"><h2>Market 🛒</h2><div class="card"><b>📱 Samsung A15</b><p>TSh 320,000 • Arusha</p><button class="btn" type="button">Nunua Sasa</button></div><div class="card"><b>👟 Nike Original</b><p>TSh 85,000 • Dar</p><button class="btn" type="button">Nunua Sasa</button></div></div>
-<div id="live" class="page"><h2>Live 🔴</h2><div class="card" style="background:#000;color:#fff"><b>Nelson - Live!</b><p style
+</div>
+</body>
+                                                                          </html>
