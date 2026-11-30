@@ -1,123 +1,85 @@
 <!DOCTYPE html>
-<html lang="sw">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>TinTon</title>
+<html lang="sw"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>TinTon 🇹🇿</title>
 <style>
-*{margin:0;padding:0;box-sizing:border-box;font-family:system-ui}
-body{background:#f5f5f5;overflow-x:hidden}
-.top{background:#00A651;padding:16px;color:#fff}
-.topRow{display:flex;gap:6px;margin-top:8px}
-.topRow button{flex:1;background:#eee;border:none;padding:10px;border-radius:10px;font-weight:bold}
-.page{display:none;padding:16px}.page.active{display:block}
-.card{background:#fff;padding:14px;border-radius:12px;margin-bottom:10px;box-shadow:0 1px 5px #ddd}
-.btn{background:#00A651;color:#fff;border:none;padding:14px;border-radius:10px;font-weight:bold;width:100%;margin-top:8px;font-size:16px}
-input{width:100%;padding:14px;border-radius:12px;border:1px solid #ddd;margin-top:8px;font-size:15px}
-.nav{position:fixed;bottom:0;left:0;right:0;background:#fff;display:flex;padding:10px;border-top:1px solid #ddd;gap:6px;z-index:999}
-.nav button{flex:1;background:#eee;border:none;padding:10px;border-radius:10px;font-weight:bold}
-.nav button.active{background:#00A651;color:#fff}
-.loginWrap{background:#00A651;min-height:100vh;padding:30px 20px;color:#fff;text-align:center}
-.loginBox{background:#fff;color:#333;border-radius:20px;padding:22px;margin-top:20px;text-align:left}
+*{margin:0;padding:0;box-sizing:border-box;font-family:system-ui}body{background:#f5f5f5;overflow-x:hidden}
+a{text-decoration:none}.page{display:none;padding:14px;padding-bottom:105px}.page.active{display:block}
+.top{background:#00A651;padding:14px;color:#fff;position:sticky;top:0;z-index:10}.topRow{display:flex;gap:6px;margin-top:8px;flex-wrap:wrap}.topRow button{flex:1;background:#eee;border:none;padding:10px;border-radius:10px;font-weight:bold;cursor:pointer}.topRow button.active{background:#fff;color:#00A651}
+.card{background:#fff;padding:14px;border-radius:12px;margin-bottom:10px;box-shadow:0 1px 5px #ddd}.btn{background:#00A651;color:#fff;border:none;padding:13px;border-radius:10px;font-weight:bold;width:100%;margin-top:8px;cursor:pointer}.btnBlack{background:#000;color:#fff;border:none;padding:13px;border-radius:10px;font-weight:bold;width:100%;margin-top:8px;cursor:pointer}.btnWhite{background:#fff;color:#000;border:2px solid #00A651;padding:10px;border-radius:20px;font-weight:bold;cursor:pointer}
+input,select,textarea{width:100%;padding:12px;border-radius:10px;border:2px solid #00A651;margin-top:8px}select{border:2px solid #00A651}
+.nav{position:fixed;bottom:0;left:0;right:0;background:#fff;display:flex;padding:10px;border-top:1px solid #ddd;gap:6px;z-index:999}.nav button{flex:1;background:#eee;border:none;padding:10px;border-radius:10px;font-weight:bold;cursor:pointer}.nav button.active{background:#00A651;color:#fff}
+.chatBox{background:#fff;border:2px solid #00A651;padding:12px;border-radius:12px;min-height:180px;max-height:300px;overflow-y:auto;margin-top:10px}.aiMsg{background:#00A651;color:#fff;padding:10px;border-radius:10px;margin:6px 0}.flex{display:flex;gap:6px;flex-wrap:wrap}.chip{background:#fff;border:2px solid #00A651;padding:9px 12px;border-radius:20px;font-weight:bold;cursor:pointer}.chip.active{background:#00A651;color:#fff}
+.loginWrap{background:#00A651;min-height:100vh;padding:30px 20px;color:#fff;text-align:center}.loginBox{background:#fff;color:#333;border-radius:20px;padding:20px;margin-top:18px;text-align:left}
 </style>
 <script>
-function tumaCode(){
-  alert('Button Inafanya Kazi! ✅');
-  var phone = document.getElementById('phoneInput').value;
-  var name = document.getElementById('nameInput').value;
-  if(!name) name = 'Nelson';
-  if(!phone || phone.length < 10){ alert('Weka namba sahihi!'); return; }
-  window.myName = name;
-  window.myPhone = phone;
-  document.getElementById('showPhone').innerText = phone;
-  document.getElementById('step1').style.display = 'none';
-  document.getElementById('step2').style.display = 'block';
-  alert('Code yako ni: 123456');
-}
-function thibitisha(){
-  var code = document.getElementById('otpInput').value;
-  if(code !== '123456'){ alert('Code sio sahihi! Andika 123456'); return; }
-  document.getElementById('loginPage').style.display = 'none';
-  document.getElementById('appMain').style.display = 'block';
-  document.getElementById('userNameTop').innerText = window.myName;
-  document.getElementById('userPhoneTop').innerText = window.myPhone;
-  document.getElementById('profileName').innerText = window.myName;
-  document.getElementById('profilePhone').innerText = window.myPhone;
-  alert('Karibu ' + window.myName + '!');
-}
-function rudiNyuma(){
-  document.getElementById('step1').style.display = 'block';
-  document.getElementById('step2').style.display = 'none';
-}
-function goPage(id){
-  var pages = document.getElementsByClassName('page');
-  for(var i=0;i<pages.length;i++){ pages[i].style.display='none'; pages[i].classList.remove('active'); }
-  var el = document.getElementById(id);
-  el.style.display='block'; el.classList.add('active');
-  window.scrollTo(0,0);
-}
-function toka(){
-  document.getElementById('appMain').style.display='none';
-  document.getElementById('loginPage').style.display='block';
-  document.getElementById('step1').style.display='block';
-  document.getElementById('step2').style.display='none';
-}
-</script>
-</head>
-<body>
+var myName='Nelson',myPhone='+255 707236117',curAgent='Leader AI',balance=0,points=0,coins=0,watched=0,claimed=false;
+function tumaCode(){var p=document.getElementById('phoneInput').value;var n=document.getElementById('nameInput').value;if(n)myName=n;if(p)myPhone=p;if(!p||p.length<10){alert('Weka namba sahihi!');return;}document.getElementById('showPhone').innerText=p;document.getElementById('step1').style.display='none';document.getElementById('step2').style.display='block';alert('Code yako ni: 123456');}
+function thibitisha(){if(document.getElementById('otpInput').value!=='123456'){alert('Code sio sahihi! Andika 123456');return;}document.getElementById('loginPage').style.display='none';document.getElementById('appMain').style.display='block';document.getElementById('userNameTop').innerText=myName;document.getElementById('profileName').innerText=myName;document.getElementById('profilePhone').innerText=myPhone;document.getElementById('homeJina').innerText=myName;addAIMsg('Karibu sana '+myName+'! Mimi ni Chat AI. Naongea Kiswahili fasaha. Unataka nikusaidie nini leo? Kuwaalika marafiki? Kufungua Chats? Au kuunda Group?');}
+function goPage(id){var ps=document.getElementsByClassName('page');for(var i=0;i<ps.length;i++){ps[i].classList.remove('active');}document.getElementById(id).classList.add('active');var nb=document.querySelectorAll('.nav button');for(var j=0;j<nb.length;j++){nb[j].classList.remove('active');if(nb[j].getAttribute('data-p')===id)nb[j].classList.add('active');}var tb=document.querySelectorAll('.topRow button');for(var k=0;k<tb.length;k++){tb[k].classList.remove('active');if(tb[k].getAttribute('data-p')===id)tb[k].classList.add('active');}window.scrollTo(0,0);}
+function addAIMsg(t){var b=document.getElementById('homeChatBox');b.innerHTML+='<div class="aiMsg"><b>Chat AI:</b> '+t+'</div>';b.scrollTop=b.scrollHeight;}
+function sendHomeAI(){var v=document.getElementById('homeAIInput').value;if(!v)return;var b=document.getElementById('homeChatBox');b.innerHTML+='<p style="text-align:right"><b>Wewe:</b> '+v+'</p>';var l=v.toLowerCase();var j='';if(l.includes('alika')||l.includes('marafiki'))j='Sawa! Bonyeza Button nyeusi hapo chini "Waalike Marafiki Zako Kama WhatsApp". Utachagua watu na nitawatumia mwaliko!';else if(l.includes('group'))j='Kunda Group ni rahisi! Bonyeza "Unda Group", andika jina, chagua watu, bonyeza Unda Group. Tayari!';else if(l.includes('market')||l.includes('soko')||l.includes('pesa'))j='Market ni Soko la TinTon. Unaweza kununua na kuuza. Kama unataka pesa yako, nenda Profile - utaona Balance yako. Accountant AI anakusaidia!';else if(l.includes('live'))j='Live ni video za moja kwa moja! Bonyeza Button ya Live juu, utaona watu wako Live sasa!';else if(l.includes('jina'))j='Jina langu ni Chat AI. Mimi ni mmoja wa TinTon Agents. Na wewe unaitwa '+myName+'!';else j='Nimekuelewa, na nimehifadhi: "'+v+'". Sitalisahau! Kama unataka kuwaalika marafiki, niambie "Ninataka kuwaalika marafiki".';addAIMsg(j);document.getElementById('homeAIInput').value='';}
+function alikaMtu(jina,namba){window.open('https://wa.me/'+namba+'?text='+encodeURIComponent('Karibu TinTon! Mimi '+myName+' nimekualika ujiunge na TinTon - App mpya ya kuchat, Live na Soko! Jiunge hapa: https://tinton.app/join?ref=Nelson'),'_blank');alert(jina+' amealikwa! ✅');}
+function waalikeWote(){if(navigator.share){navigator.share({title:'TinTon - Jiunge Nami!',text:'Karibu TinTon! Jiunge nami! https://tinton.app/join?ref=Nelson',url:'https://tinton.app/join?ref=Nelson'});}else{alert('Link imenakiliwa! https://tinton.app/join?ref=Nelson');}}
+function undaGroup(){var n=document.getElementById('groupName').value;if(!n){alert('Andika jina la Group kwanza!');return;}alert('Group "'+n+'" imeundwa! 🎉');document.getElementById('groupName').value='';document.getElementById('groupList').innerHTML+='<div class="card"><b>'+n+'</b><p>Wanachama: Juma, Neema</p></div>';}
+function funguaChat(jina){document.getElementById('chatTitle').innerText='Chat na '+jina;document.getElementById('chatArea').style.display='block';}
+function tumaChat(){var v=document.getElementById('chatInput').value;if(!v)return;document.getElementById('chatMsgs').innerHTML+='<p style="text-align:right"><b>Wewe:</b> '+v+'</p>';document.getElementById('chatInput').value='';}
+function chaguaAgent(n){curAgent=n;var chips=document.querySelectorAll('#agents .chip');for(var i=0;i<chips.length;i++){chips[i].classList.remove('active');if(chips[i].innerText.includes(n))chips[i].classList.add('active');}document.getElementById('agentTitle').innerText=n;document.getElementById('agentDesc').innerText=n==='Leader AI'?'Kiongozi - Anasimamia wote':n==='Accountant AI'?'Mhasibu - Anahesabu pesa na Balance yako':n==='Market AI'?'Soko - Anasaidia kuuza na kununua':n==='Chat AI'?'Chats - Anaongea Kiswahili fasaha':'Mwongozo - Anakuelekeza kutumia TinTon';document.getElementById('agentChatBox').innerHTML='<div class="aiMsg"><b>'+n+':</b> Sawa! Sasa unaongea na '+n+'. Niambie nikusaidie nini?</div>';}
+function sendAgent(){var v=document.getElementById('agentInput').value;if(!v)return;var b=document.getElementById('agentChatBox');b.innerHTML+='<p style="text-align:right"><b>Wewe:</b> '+v+'</p>';var l=v.toLowerCase();var j='';if(curAgent==='Accountant AI'){var num=v.match(/\d+/);if(l.includes('nina')&&num){balance+=Number(num[0]);j='Sawa! Nimeongeza Tsh '+num[0]+'. Balance yako sasa ni Tsh '+balance+'. Nimehifadhi!';document.getElementById('balShow').innerText='Balance: Tsh '+balance;}else if(l.includes('balance')||l.includes('pesa'))j='Balance yako ni Tsh '+balance+'. Niambie "Nina 5000" ili niongeze.';else j='Mimi ni Accountant AI. Balance yako ni Tsh '+balance+'. Niambie "Nina 10000" ili niongeze.';}else if(curAgent==='Market AI'){j=l.includes('uza')?'Sawa! Unataka kuuza nini? Niambie jina na bei. Mfano: "Ninauza mchele 5000"': 'Mimi ni Market AI. Niko hapa kukusaidia kuuza na kununua. Unataka kuuza nini leo?';}else if(curAgent==='Chat AI'){j=l.includes('mambo')?'Mambo! Poa sana! Nimefurahi kuona umerudi! Leo uko aje?':'Nimekuelewa: "'+v+'". Tuendelee kuongea!';}else if(curAgent==='Guide AI'){j='Kutumia TinTon ni rahisi: 1. Home - Kuchat, 2. Live - Video, 3. Market - Kununua na kuuza, 4. Agents - Kuongea nasi, 5. Profile - Balance na Settings.';}else{j='Nimekuelewa: "'+v+'". Kama Kiongozi, nitakuelekeza. Unataka Accountant, Market, Chat au Guide?';}b.innerHTML+='<div class="aiMsg"><b>'+curAgent+':</b> '+j+'</div>';document.getElementById('agentInput').value='';b.scrollTop=b.scrollHeight;document.getElementById('teamBox').style.display='block';document.getElementById('teamMsgs').innerHTML='<p style="color:#fff;font-size:13px"><b>Leader AI</b> → <b>'+curAgent+'</b>: Mteja amesema "'+v+'". Msaidieni!</p><p style="color:#fff;font-size:13px"><b>'+curAgent+'</b> → <b>Leader AI</b>: Sawa Kiongozi, nimempokea!</p>';}
+function marketMode(m){document.getElementById('marketChagua').style.display=m==='chagua'?'block':'none';document.getElementById('marketMteja').style.display=m==='mteja'?'block':'none';document.getElementById('marketMuuzaji').style.display=m==='muuzaji'?'block':'none';}
+function marketAI(){var v=document.getElementById('marketInput').value.toLowerCase();if(!v)return;var b=document.getElementById('marketChat');b.innerHTML+='<p style="text-align:right"><b>Wewe:</b> '+v+'</p>';var j='';if(v.includes('kiatu'))j='Sawa BOSS! Nimekuletea Viatu 3 sokoni! Angalia hapo chini - Chagua utakayo!';else if(v.includes('nguo'))j='Sawa BOSS! Nimekuletea Nguo za Kitanzania - TSh 25,000!';else if(v.includes('mchele')||v.includes('chakula'))j='Sawa BOSS! Mchele 5kg - TSh 17,500 kutoka Moshi!';else j='Sawa BOSS! Tuna bidhaa 5 sokoni - Viatu, Nguo, Chakula! Andika "Nataka kiatu" au "Nataka nguo"';b.innerHTML+='<div class="aiMsg"><b>Market AI:</b> '+j+'</div>';document.getElementById('marketInput').value='';document.getElementById('marketList').style.display='block';}
+function nunua(jina,bei){var k=bei>=1000000?5:3;var kam=Math.round(bei*k/100);alert('Umechagua '+jina+' - TSh '+bei.toLocaleString()+'\nKamisheni ya TinTon ni '+k+'% (TSh '+kam.toLocaleString()+')\nMuuzaji atapata TSh '+(bei-kam).toLocaleString()+'\nNimesha tuma ujumbe kwa muuzaji! Subiri Video Call ya dakika 5!');}
+function wekaBidhaa(){var n=document.getElementById('bJina').value;var p=document.getElementById('bBei').value;if(!n||!p){alert('Jaza jina na bei kwanza!');return;}var k=Number(p)>=1000000?5:3;var kam=Math.round(Number(p)*k/100);alert('Hongera! Bidhaa "'+n+'" imeingia Sokoni! Kamisheni '+k+'% = TSh '+kam.toLocaleString()+' - Wewe utapata TSh '+(Number(p)-kam).toLocaleString());document.getElementById('bJina').value='';document.getElementById('bBei').value='';}
+function watchAd(){if(watched>=5){alert('Umefikisha limit ya leo! Umeangalia Ads 5. Rudi kesho! ⏰');return;}watched++;points+=40;if(points>=1000){coins+=Math.floor(points/1000);points=points%1000;alert('Hongera! Umefikisha 1000! Umepata Coin 1 = TSh 200 🎉');}else{alert('+40 Points! Una Points '+points+' / 1000');}updateRewards();}
+function claimDaily(){if(claimed)return;points+=50;claimed=true;alert('Hongera! Umepata +50 Points kwa kuingia leo 🎉');updateRewards();}
+function updateRewards(){document.getElementById('rCoins').innerText=coins+' Coins = TSh '+(coins*200).toLocaleString();document.getElementById('rPoints').innerText=points+' / 1000';document.getElementById('rBar').style.width=Math.min(points/10,100)+'%';document.getElementById('rAds').innerText='Umetazama Ads '+watched+' / 5 leo • Points '+(1000-points)+' zimebaki kupata Coin 1';}
+function fundisha(){var n=document.getElementById('adminNeno').value;var m=document.getElementById('adminMaana').value;if(!n||!m){alert('Boss, andika neno na maana kwanza!');return;}document.getElementById('adminJibu').style.display='block';document.getElementById('adminJibu').innerText='Hongera Boss! Agents wote 5 wamejifunza neno "'+n+'" = "'+m+'"!';document.getElementById('adminNeno').value='';document.getElementById('adminMaana').value='';}
+function showWallet(){var w=document.getElementById('walletBox');w.style.display=w.style.display==='block'?'none':'block';}
+function toka(){document.getElementById('appMain').style.display='none';document.getElementById('loginPage').style.display='block';}
+</script></head><body>
 
-<div id="loginPage">
-<div class="loginWrap">
-<h1 style="font-size:36px">TinTon 🇹🇿</h1>
-<p>Chat, Market, Live - Vyote Kwenye App Moja!</p>
-<div class="loginBox">
-<div id="step1">
-<h2>Ingia Na Namba Ya Simu 📱</h2>
-<p style="color:#666;font-size:13px;margin:6px 0">Tutakutumia Code ya kuthibitisha</p>
-<b>Namba Ya Simu</b>
-<input id="phoneInput" value="+255 707236117">
-<input id="nameInput" value="Nelson Mwasha">
-<button class="btn" onclick="tumaCode()">Tuma Code ➡️</button>
-<p style="font-size:12px;text-align:center;margin-top:8px">Code ni <b>123456</b></p>
-</div>
-<div id="step2" style="display:none">
-<h2>Weka Code 🔐</h2>
-<p>Tumekutumia SMS kwenye <b id="showPhone"></b></p>
-<input id="otpInput" placeholder="123456">
-<button class="btn" onclick="thibitisha()">Thibitisha Na Ingia ✅</button>
-<button class="btn" style="background:#eee;color:#333" onclick="rudiNyuma()">↩ Badilisha Namba</button>
-</div>
-</div>
-</div>
+<div id="loginPage"><div class="loginWrap"><h1 style="font-size:36px">TinTon 🇹🇿</h1><p>Chat, Market, Live - Vyote Kwenye App Moja!</p><div class="loginBox"><div id="step1"><h2>Ingia Na Namba Ya Simu 📱</h2><input id="phoneInput" value="+255 707236117"><input id="nameInput" value="Nelson Mwasha"><button class="btn" onclick="tumaCode()">Tuma Code ➡️</button><p style="font-size:12px;text-align:center;margin-top:8px">Code ni <b>123456</b></p></div><div id="step2" style="display:none"><h2>Weka Code 🔐</h2><p>SMS kwenye <b id="showPhone"></b></p><input id="otpInput" placeholder="123456"><button class="btn" onclick="thibitisha()">Thibitisha Na Ingia ✅</button></div></div></div></div>
+
+<div id="appMain" style="display:none">
+<!-- TOP BUTTONS -->
+<div class="top"><h1>TinTon 🇹🇿</h1><p>Karibu TinTon, <span id="userNameTop">Nelson</span>! 👋</p><div class="topRow"><button data-p="market" onclick="goPage('market')">Market 🛒</button><button data-p="live" onclick="goPage('live')">Live 🔴</button><button data-p="rewards" onclick="goPage('rewards')">Rewards 🪙</button><button data-p="profile" onclick="goPage('profile')">Profile 👤</button></div></div>
+
+<!-- HOME -->
+<div id="home" class="page active">
+<div class="card"><h3>Karibu TinTon, <span id="homeJina">Nelson</span>! 🎉</h3><p>Chat AI Anakukaribisha Hapa Hapa Home!</p></div>
+<div class="card"><b>💬 Chat AI - Anaongea Hapa!</b><div id="homeChatBox" class="chatBox"><div class="aiMsg"><b>Chat AI:</b> Karibu sana TinTon! Mimi ni Chat AI. Jina lako ni nani ili nikukumbuke?</div></div><div style="display:flex;gap:5px"><input id="homeAIInput" placeholder="Andika kwa Chat AI..."><button class="btn" style="width:auto;padding:12px 18px" onclick="sendHomeAI()">Tuma</button></div></div>
+<div class="card"><b>📩 Waalike Marafiki Kama WhatsApp</b><p>Link yako: https://tinton.app/join?ref=Nelson</p><button class="btnBlack" onclick="waalikeWote()">📤 Waalike Wote Kwa Share</button><button class="btn" onclick="alert('Chagua watu kutoka kwenye simu yako!')">📱 Chagua Kutoka Simu</button></div>
+<div class="card"><b>👥 Watu - Waalike / Chat</b><div class="card"><b>Juma Mwanza</b> - 0755123456 - <span style="color:#00A651">● Online</span><br><button class="btn" onclick="alikaMtu('Juma Mwanza','0755123456')">Alika WhatsApp</button><button class="btnBlack" onclick="funguaChat('Juma Mwanza')">Chat 💬</button></div><div class="card"><b>Neema Shija</b> - 0765987654 - <span style="color:#00A651">● Online</span><br><button class="btn" onclick="alikaMtu('Neema Shija','0765987654')">Alika WhatsApp</button><button class="btnBlack" onclick="funguaChat('Neema Shija')">Chat 💬</button></div><div class="card"><b>Baraka Mwalimu</b> - 0784111222<br><button class="btn" onclick="alikaMtu('Baraka Mwalimu','0784111222')">Alika WhatsApp</button></div><div id="chatArea" style="display:none"><h3 id="chatTitle">Chat</h3><div id="chatMsgs" class="chatBox"></div><div style="display:flex;gap:5px"><input id="chatInput" placeholder="Andika ujumbe..."><button class="btn" style="width:auto" onclick="tumaChat()">Tuma</button></div></div></div>
+<div class="card"><b>👥 Unda Group</b><input id="groupName" placeholder="Jina la Group - Mf: Wajasiriamali"><button class="btn" onclick="undaGroup()">Unda Group</button><div id="groupList" style="margin-top:10px"></div></div>
 </div>
 
-<div id="appMain" style="display:none;padding-bottom:90px">
-<div class="top">
-<h1>TinTon 🇹🇿</h1>
-<p>Karibu <span id="userNameTop">Nelson</span>! - <span id="userPhoneTop"></span></p>
-<div class="topRow">
-<button onclick="goPage('market')">Market 🛒</button>
-<button onclick="goPage('live')">Live 🔴</button>
-<button onclick="goPage('balance')">Balance 💰</button>
-<button onclick="goPage('profile')">Profile 👤</button>
+<!-- CHATS -->
+<div id="chats" class="page"><h2>Chats 💬</h2><div class="card" onclick="funguaChat('Juma Mwanza');goPage('home')"><b>Juma Mwanza</b> - <span style="color:#00A651">● Online</span></div><div class="card"><b>TinTon Group</b> - <span style="color:#00A651">● Online</span></div><div class="card"><b>Mama Ntilie</b> - <span style="color:#00A651">● Online</span></div><button class="btn" onclick="goPage('agents')">Chat na AI 🤖</button></div>
+
+<!-- GROUPS -->
+<div id="groups" class="page"><h2>Groups 👥</h2><div class="card"><b>Wajasiriamali Arusha</b><p>120 Members • Active leo</p><button class="btn" onclick="goPage('chats')">Jiunge / Ingia</button></div><div class="card"><b>Wakulima Tanzania</b><p>165 Members</p><button class="btn" onclick="goPage('chats')">Jiunge / Ingia</button></div><div class="card"><b>Biashara Mtandaoni</b><p>255 Members</p><button class="btn" onclick="goPage('chats')">Jiunge / Ingia</button></div></div>
+
+<!-- AGENTS -->
+<div id="agents" class="page"><h2>🤖 TinTon Agents</h2><p>Chagua Agent mmoja - Wote wanakumbuka!</p><div class="flex" style="margin-top:10px"><button class="chip active" onclick="chaguaAgent('Leader AI')">👑 Leader AI</button><button class="chip" onclick="chaguaAgent('Accountant AI')">💰 Accountant AI</button><button class="chip" onclick="chaguaAgent('Market AI')">🛒 Market AI</button><button class="chip" onclick="chaguaAgent('Chat AI')">💬 Chat AI</button><button class="chip" onclick="chaguaAgent('Guide AI')">🧭 Guide AI</button></div><div class="card" style="background:#00A651;color:#fff;margin-top:12px"><h3 id="agentTitle">Leader AI</h3><p id="agentDesc">Kiongozi - Anasimamia wote</p><p id="balShow" style="font-weight:bold;margin-top:6px">Balance: Tsh 0</p></div><div id="agentChatBox" class="chatBox"><div class="aiMsg"><b>Leader AI:</b> Karibu! Mimi ni Leader AI. Naongea Kiswahili fasaha. Unataka nikusaidie nini?</div></div><div id="teamBox" style="display:none;background:#000;padding:12px;border-radius:12px;margin-top:10px"><h4 style="color:#fff">👀 Agents Wanaongea Wenyewe:</h4><div id="teamMsgs"></div></div><div style="display:flex;gap:5px;margin-top:10px"><input id="agentInput" placeholder="Andika kwa Agent..."><button class="btn" style="width:auto;padding:12px 18px" onclick="sendAgent()">Tuma</button></div><p style="font-size:12px;text-align:center;margin-top:8px">Agents wote wanasoma Kamusi na wanakumbuka kila unachowaambia.</p></div>
+
+<!-- MARKET -->
+<div id="market" class="page">
+<div id="marketChagua" style="text-align:center"><h2>🛒 Soko la TinTon</h2><p>Wewe ni nani leo BOSS?</p><button class="btn" style="padding:20px;font-size:16px" onclick="marketMode('mteja')">🛍️ MIMI NI MTEJA<br><span style="font-size:12px;font-weight:normal">Nataka kununua - Market AI itanisaidia</span></button><button class="btnBlack" style="padding:20px;font-size:16px" onclick="marketMode('muuzaji')">🏪 MIMI NI MFANYABIASHARA<br><span style="font-size:12px;font-weight:normal">Nataka kuweka biashara yangu sokoni</span></button><button class="btnWhite" style="width:100%;margin-top:10px" onclick="alert('Bado hakuna mteja. Market AI inawatafutia wateja sasa...')">📩 Angalia Arifa za Wateja (Muuzaji)</button><div class="card" style="border:2px solid #00A651;text-align:left;margin-top:12px"><b>💰 Kamisheni ya TinTon:</b><br>✅ Chini ya TSh 1,000,000 = <b>Kamisheni 3%</b><br>✅ TSh 1,000,000+ = <b>Kamisheni 5%</b><br>✅ Malipo yote kupitia TinTon - Salama!</div></div>
+<div id="marketMteja" style="display:none"><button class="btnWhite" onclick="marketMode('chagua')">⬅ Rudi</button><h2>🛒 Market AI - Mteja</h2><div id="marketChat" class="chatBox"><div class="aiMsg"><b>Market AI:</b> Karibu sana BOSS! Tuna bidhaa 5 sokoni - Viatu, Nguo, Chakula! Ungependa bidhaa gani? Andika "Nataka kiatu"</div></div><div style="display:flex;gap:5px"><input id="marketInput" placeholder='Andika "Nataka kiatu"'><button class="btn" style="width:auto" onclick="marketAI()">Tuma</button></div><div id="marketList" style="display:none;margin-top:10px"><div class="card"><b>👟 Kiatu Cheupe cha Michezo</b><p>TSh 45,000 • Arusha, Sokoine Road • Juma • Delivery TSh 3,000</p><button class="btn" onclick="nunua('Kiatu Cheupe cha Michezo',45000)">Chagua Hii - Video Call 5 Dak</button></div><div class="card"><b>👠 Kiatu Chekundu cha Kike</b><p>TSh 35,000 • Dar, Kariakoo • Neema</p><button class="btn" onclick="nunua('Kiatu Chekundu cha Kike',35000)">Chagua Hii</button></div><div class="card"><b>🍚 Mchele 5kg</b><p>TSh 17,500 • Moshi • Mama Ntilie</p><button class="btn" onclick="nunua('Mchele 5kg',17500)">Chagua Hii</button></div><div class="card"><b>👕 Nguo za Kitanzania</b><p>TSh 25,000 • Arusha • Zawadi</p><button class="btn" onclick="nunua('Nguo za Kitanzania',25000)">Chagua Hii</button></div></div></div>
+<div id="marketMuuzaji" style="display:none"><button class="btnWhite" onclick="marketMode('chagua')">⬅ Rudi</button><h2>🏪 Weka Biashara Yako Sokoni</h2><div class="card" style="background:#00A651;text-align:center;color:#fff"><p style="font-weight:bold">📸 Pakia Picha za Bidhaa Yako</p><div style="font-size:60px">👟</div><p>Chagua Emoji: 👟 👠 👞 👕 🍚 📱 👜</p></div><input id="bJina" placeholder="Jina la bidhaa - mf: Kiatu Cheupe"><input id="bBei" type="number" placeholder="Bei - mf: 45000"><select><option>Arusha</option><option>Dar es Salaam</option><option>Moshi</option><option>Dodoma</option><option>Mwanza</option></select><input placeholder="Sehemu gani? - mf: Sokoine Road"><input placeholder="Jina lako - Muuzaji"><input placeholder="Simu yako"><button class="btn" onclick="wekaBidhaa()">Weka Sokoni 🎉</button></div>
 </div>
+
+<!-- LIVE -->
+<div id="live" class="page"><h2>Live Sasa</h2><p>Slots: 3 / 15 • Zimebaki: 12</p><div class="card" style="margin-top:10px"><b>🔴 Neema Live</b> <span>👀 124</span><p>Mziki + Zawadi</p><button class="btn" onclick="alert('Unaingia Live ya Neema!')">Ingia Live</button></div><div class="card" style="background:#f5f5f5"><b>Fungua Live Yangu</b><p>30 Dakika = 2 Coins • 60 Dakika = 4 Coins</p><button class="btnBlack" onclick="alert('Live yako ya 30 Dak - 2 Coins imeanza! 🔴')">30 Dak - 2 Coins</button><button class="btnBlack" onclick="alert('Live yako ya 60 Dak - 4 Coins imeanza! 🔴')">60 Dak - 4 Coins</button></div></div>
+
+<!-- REWARDS -->
+<div id="rewards" class="page"><div class="card" style="background:linear-gradient(135deg,#FFD700,#FF8C00);text-align:center;color:#fff"><div>🪙 Coins Zako</div><div id="rCoins" style="font-size:28px;font-weight:800">0 Coins = TSh 0</div><div style="font-size:12px">Tunagawana Faida 50/50 🤝 • 1 Coin = TSh 200</div></div><div class="card"><div style="display:flex;justify-content:space-between"><b>⭐ Points Zako</b><b id="rPoints" style="color:#FF8C00">0 / 1000</b></div><div style="background:#eee;height:12px;border-radius:10px;margin-top:10px;overflow:hidden"><div id="rBar" style="width:0%;background:#FF8C00;height:100%"></div></div><p id="rAds" style="font-size:12px;color:#666;text-align:center;margin-top:8px">Umetazama Ads 0 / 5 leo • Points 1000 zimebaki kupata Coin 1</p></div><h3>🎁 Pata Points</h3><div class="card" style="display:flex;justify-content:space-between;align-items:center"><div><b>📺 Tazama Tangazo</b><p style="font-size:12px;color:#666">+40 Points kwa Ad 1</p></div><button class="btn" style="width:auto;padding:10px 16px;background:#FF8C00" onclick="watchAd()">Tazama</button></div><div class="card" style="display:flex;justify-content:space-between;align-items:center"><div><b>📅 Ingia Kila Siku</b><p style="font-size:12px;color:#666">+50 Points kila siku</p></div><button class="btn" style="width:auto;padding:10px 16px;background:#25D366" onclick="claimDaily()">Dai</button></div><div class="card" style="display:flex;justify-content:space-between;align-items:center"><div><b>👥 Alika Rafiki</b><p style="font-size:12px;color:#666">+200 Points kwa kila rafiki</p></div><button class="btn" style="width:auto;padding:10px 16px;background:#128C7E" onclick="waalikeWote()">Alika</button></div><div class="card" style="background:#f8f8f8;font-size:12px;color:#666;line-height:1.6"><b>📜 Sheria za Rewards - 50/50:</b><br>- Ad 1 = Points 40<br>- Points 1,000 (Ads 25) = Coin 1<br>- Coin 1 = TSh 200<br>- LIMIT: Ads 5 tu kwa siku ⏰<br>- Kima cha chini cha kutoa: Coins 25 = TSh 5,000</div></div>
+
+<!-- PROFILE -->
+<div id="profile" class="page"><div style="height:90px;background:linear-gradient(to right,#00A651,#000);border-radius:12px;position:relative"><p style="position:absolute;top:8px;right:8px;color:#fff;font-size:11px;background:rgba(0,0,0,.4);padding:4px 8px;border-radius:10px">TinTon Hub • Made in Tanzania 🇹🇿</p></div><div style="display:flex;justify-content:space-between;align-items:flex-end;margin-top:-28px;padding:0 8px"><div style="width:80px;height:80px;background:#00A651;color:#fff;border-radius:50%;border:4px solid #fff;display:flex;align-items:center;justify-content:center;font-size:36px;font-weight:bold">N</div><button class="btnBlack" style="width:auto;padding:8px 14px;border-radius:20px" onclick="alert('Hariri Wasifu - Andika jina jipya!')">Hariri Wasifu ✏️</button></div><h1 style="margin-top:8px"><span id="profileName">Nelson</span> <span style="color:#3B82F6">✓</span></h1><p style="color:#666">@nelson • Mwanza</p><p style="font-size:14px">Designer wa Tanzania 🇹🇿 | Mwanza</p><div style="display:flex;gap:18px;margin:12px 0"><div><b>1.2K</b> Wafuasi</div><div><b>340</b> Ninaowafuata</div><div><b>5.4K</b> Likes ❤️</div></div><button class="btn" onclick="alert('Status yako imewekwa! ✅')">+ Weka Status kutoka Gallery 📸</button><button class="btnBlack" onclick="showWallet()">💰 Ona Wallet Yangu</button><div id="walletBox" style="display:none;margin-top:10px"><div class="card" style="background:#000;color:#fff;text-align:center"><p>Your Balance</p><h1 style="font-size:32px">TSh 2,400</h1><p>12 Coins • 1 Coin = TSh 200</p><p style="font-size:13px">🇹🇿 Tanzania Tu • M-Pesa / Tigo / Airtel / HaloPesa</p></div><h3>Withdraw</h3><button class="btn" style="background:#ccc">Fikisha TSh 5,000 Kwanza (2,400 / 5,000)</button><h3 style="margin-top:12px">My Transactions</h3><div class="card" style="display:flex;justify-content:space-between"><div><b>Rewards - Ads 25</b><p style="font-size:12px;color:#666">Leo</p></div><b style="color:#00A651">+ TSh 200</b></div><div class="card" style="display:flex;justify-content:space-between"><div><b>Daily Login</b><p style="font-size:12px;color:#666">Jana</p></div><b style="color:#00A651">+5 Points</b></div><div class="card" style="display:flex;justify-content:space-between"><div><b>Kutoa - M-Pesa 076XXXXXXX</b><p style="font-size:12px;color:#666">Wiki iliyopita</p></div><b style="color:red">- TSh 5,000</b></div><h3>Buy Coins</h3><div class="card" style="display:flex;justify-content:space-between"><b>5 Coins</b><button class="btn" style="width:auto;padding:8px 14px" onclick="alert('Umenunua 5 Coins - TZS 1,000')">TZS 1,000</button></div><div class="card" style="display:flex;justify-content:space-between"><b>10 Coins</b><button class="btn" style="width:auto;padding:8px 14px" onclick="alert('Umenunua 10 Coins - TZS 2,000')">TZS 2,000</button></div><div class="card" style="display:flex;justify-content:space-between"><b>25 Coins ⭐ Maarufu</b><button class="btn" style="width:auto;padding:8px 14px" onclick="alert('Umenunua 25 Coins - TZS 5,000')">TZS 5,000</button></div></div><button class="btn" style="background:#ff3b30;margin-top:12px" onclick="toka()">Toka / Logout 🚪</button></div>
+
+<!-- ADMIN -->
+<div id="admin" class="page"><h2>👑 Admin - Boss wa TinTon</h2><p>Karibu Boss Nelson Mwasha! Hapa ndipo unapofundisha Agents maneno mapya!</p><div class="card" style="background:#00A651;color:#fff"><h3>📚 Fundisha Agents Neno Jipya</h3><p style="font-size:13px">Ukiongeza hapa, Agents wote 5 wanajifunza mara moja!</p><input id="adminNeno" placeholder="Neno jipya - mf: chapati"><input id="adminMaana" placeholder="Maana yake - mf: Chapati ni chakula kitamu!"><button class="btnBlack" onclick="fundisha()">Fundisha Agents Sasa!</button><p id="adminJibu" style="display:none;background:#000;padding:10px;border-radius:10px;margin-top:10px"></p></div><div class="flex"><button class="chip" onclick="alert('Library: chapati, mchele, kiatu, soko, pesa...')">📚 Ona Library</button><button class="chip" onclick="alert('Waliyojifunza: 12 maneno mapya leo!')">🧠 Waliyojifunza</button><button class="chip" onclick="alert('Kumbukumbu Milele: Nelson - Moshi, Kilimanjaro...')">♾️ Kumbukumbu Milele</button></div><p style="font-size:12px;text-align:center;margin-top:12px">Nelson Mwasha - Moshi, Kilimanjaro - Kukulia Arusha - App imetengenezwa Arusha</p></div>
+
+<!-- BOTTOM BUTTONS -->
+<div class="nav"><button class="active" data-p="home" onclick="goPage('home')">🏠 Home</button><button data-p="chats" onclick="goPage('chats')">💬 Chats</button><button data-p="groups" onclick="goPage('groups')">👥 Groups</button><button data-p="agents" onclick="goPage('agents')">🤖 AI</button><button data-p="admin" onclick="goPage('admin')">👑 Admin</button></div>
 </div>
-<div id="home" class="page active"><div class="card"><h3>Karibu TinTon 🎉</h3><p>Umeingia!</p><button class="btn" onclick="goPage('chats')">Anza Kuchat 💬</button></div><div class="card"><h3>🔥 Zinazotrend</h3><p>1. Simba vs Yanga<br>2. Diamond Mpya</p></div></div>
-<div id="chats" class="page"><h2>Chats 💬</h2><div class="card"><b>Nelson Mwasha</b> ● Online</div><div class="card"><b>TinTon Group</b> ● Online</div><button class="btn" onclick="goPage('agents')">Chat na AI 🤖</button></div>
-<div id="groups" class="page"><h2>Groups 👥</h2><div class="card"><b>Wajasiriamali Arusha</b><p>120 Members</p><button class="btn" onclick="goPage('chats')">Jiunge</button></div></div>
-<div id="agents" class="page"><h2>AI 🤖</h2><div class="card"><b>AI Msaidizi</b><p>Niulize chochote!</p></div></div>
-<div id="market" class="page"><h2>Market 🛒</h2><div class="card"><b>📱 Samsung A15</b><p>TSh 320,000</p><button class="btn">Nunua Sasa</button></div></div>
-<div id="live" class="page"><h2>Live 🔴</h2><div class="card" style="background:#000;color:#fff"><b>Nelson - Live!</b><p>Watu 1.2k</p></div></div>
-<div id="profile" class="page"><div style="text-align:center"><h2 id="profileName">Nelson</h2><p id="profilePhone">+255 ...</p></div><div class="card"><b>⭐ Level:</b> Gold</div><button class="btn" onclick="goPage('settings')">Settings ⚙️</button><button class="btn" style="background:#ff3b30" onclick="toka()">Toka 🚪</button></div>
-<div id="settings" class="page"><h2>Settings ⚙️</h2><div class="card">Lugha: Kiswahili</div><button class="btn" onclick="goPage('profile')">Rudi Profile</button></div>
-<div id="balance" class="page"><h2 style="text-align:center">Balance 💰</h2><div class="card" style="background:#00A651;color:#fff;text-align:center"><h1>TSh 12,500</h1></div></div>
-<div class="nav">
-<button class="active" onclick="goPage('home')">🏠 Home</button>
-<button onclick="goPage('chats')">💬 Chats</button>
-<button onclick="goPage('groups')">👥 Groups</button>
-<button onclick="goPage('agents')">🤖 AI</button>
-<button onclick="goPage('settings')">⚙️</button>
-</div>
-</div>
-</body>
-                                                                          </html>
+</body></html>
