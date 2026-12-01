@@ -74,5 +74,36 @@ input,select{width:100%;padding:12px;border-radius:10px;border:2px solid #00A651
 
 <!-- BOTTOM BUTTONS - LINK TU -->
 <div class="nav"><a href="#home">🏠 Home</a><a href="#chats">💬 Chats</a><a href="#groups">👥 Groups</a><a href="#agents">🤖 AI</a><a href="#admin">👑 Admin</a></div>
+<script>
+// TinTon AI - Inafanya Kazi Bila API Kwanza, Baadaye Tunaunganisha API
+function jibuAI(ujumbe) {
+  ujumbe = ujumbe.toLowerCase();
+  if (ujumbe.includes("mambo") || ujumbe.includes("habari")) {
+    return "Poa sana! Karibu TinTon! Unataka nikusaidie nini leo? Ku-chat, kuuza, au kuangalia Market?";
+  }
+  if (ujumbe.includes("bei") || ujumbe.includes("market")) {
+    return "Market yetu ina bidhaa nyingi za bei nafuu! Fungua Market uone ofa za leo!";
+  }
+  if (ujumbe.includes("coins") || ujumbe.includes("zawadi")) {
+    return "Una Coins 500! Endelea ku-chat na marafiki ili upate Coins zaidi na kuzibadilisha kuwa zawadi!";
+  }
+  return "Nimekuelewa! Niambie zaidi, nikusaidie ku-chat na marafiki au kuuza kwenye Market?";
+}
 
+// Hii Ndiyo Itaunganisha Na API Baadaye
+async function tumaKwaAPI(ujumbe) {
+  try {
+    const res = await fetch('https://api.tinton-chat.workers.dev/chat', {
+      method: 'POST',
+      headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify({message: ujumbe})
+    });
+    const data = await res.json();
+    return data.reply;
+  } catch(e) {
+    return jibuAI(ujumbe);
+  }
+}
+</script>
+  
 </body></html>
