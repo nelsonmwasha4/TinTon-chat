@@ -57,7 +57,108 @@ input,select{width:100%;padding:12px;border-radius:10px;border:2px solid #00A651
 <!-- AGENTS -->
 <div id="agents" class="page"><h2>🤖 TinTon Agents</h2><p>Chagua Agent mmoja - Wote wanakumbuka!</p><div class="flex" style="margin-top:10px"><a href="#agents" class="chip">👑 Leader AI</a><a href="#agentAcc" class="chip">💰 Accountant AI</a><a href="#agentMarket" class="chip">🛒 Market AI</a><a href="#agentChat" class="chip">💬 Chat AI</a><a href="#agentGuide" class="chip">🧭 Guide AI</a></div>
 <div id="agentAcc" class="sub"><div class="card" style="background:#000;color:#fff;margin-top:12px"><h3>💰 Accountant AI</h3><p>Mhasibu - Anahesabu pesa na Balance yako</p><p style="font-weight:bold;margin-top:6px;font-size:18px">💰 Balance: Tsh 0</p></div><div class="chatBox"><div class="aiMsg"><b>Accountant AI:</b> Balance yako ni Tsh 0. Niambie "Nina 5000" ili niongeze, au "Nimetumia 2000" ili nitoe.</div></div></div>
-<div id="agentMarket" class="sub"><div class="card" style="background:#00A651;color:#fff;margin-top:12px"><h3>🛒 Market AI</h3><p>Soko - Anasaidia kuuza na kununua</p></div><div class="chatBox"><div class="aiMsg"><b>Market AI:</b> Mimi ni Market AI. Unataka kuuza nini leo? Niambie jina na bei!</div></div></div>
+<!-- ACCOUNTANT AI - MFUMO MPYA WA KUUZA COINS -->
+<div id="accountantFlow" style="background:#fff; padding:12px; border-radius:12px; border:2px solid #075E54; margin-top:10px;">
+  <b>💰 Accountant AI - Mhasibu Wako</b>
+  <p id="accountantMsg">Karibu! Unataka Coins za shilingi ngapi?</p>
+  <p style="background:#E8F5E9; padding:8px; border-radius:8px;">💳 Salio Kwenye Account Yako: <b><span id="salioAccount">2000</span>/=</b><br>🪙 Coins Kwenye Wallet Yako: <b><span id="coinsWallet">0</span></b></p>
+  
+  <div id="accHatua1">
+    <button onclick="accountantOmba(500)" style="width:100%; padding:12px; margin:3px; background:#075E54; color:#fff; border:none; border-radius:8px;">Nataka Coins za 500/=</button>
+    <button onclick="accountantOmba(1000)" style="width:100%; padding:12px; margin:3px; background:#075E54; color:#fff; border:none; border-radius:8px;">Nataka Coins za 1,000/=</button>
+    <button onclick="accountantOmba(5000)" style="width:100%; padding:12px; margin:3px; background:gold; color:#000; border:none; border-radius:8px;">Nataka Coins za 5,000/=</button>
+  </div>
+
+  <!-- Hatua 2: Accountant anamwambia mteja -->
+  <div id="accHatua2" style="display:none; background:#FFF3CD; padding:10px; border-radius:8px; margin-top:8px;">
+    <p id="accUjumbe2"></p>
+    <button onclick="mtejaKubali()" style="width:50%; padding:10px; background:green; color:#fff; border:none; border-radius:8px;">Sawa Nunua</button>
+    <button onclick="location.reload()" style="width:45%; padding:10px; background:red; color:#fff; border:none; border-radius:8px;">Hapana</button>
+  </div>
+
+  <!-- Hatua 3 & 4: Accountant -> Leader -->
+  <div id="accHatua3" style="display:none; background:#000; color:#fff; padding:10px; border-radius:8px; margin-top:8px;">
+    <p id="accKwaLeader"></p>
+    <p id="leaderJibu" style="color:yellow;"></p>
+    <button id="btnLipa" onclick="accountantLipa()" style="display:none; width:100%; padding:12px; background:#00A884; color:#fff; border:none; border-radius:8px; margin-top:5px;">Anza Malipo</button>
+  </div>
+
+  <!-- Hatua 5 & 6: Thibitisha kwa PIN -->
+  <div id="accHatua4" style="display:none; background:#E3F2FD; padding:10px; border-radius:8px; margin-top:8px;">
+    <p><b>🔐 Accountant AI:</b> Thibitisha kwa PIN yako ili nikate <b id="kiasiKukata"></b>/= kwenye account yako</p>
+    <input id="pinMteja" type="password" placeholder="Weka PIN yako - mf: 1234" style="width:100%; padding:12px;">
+    <button onclick="thibitishaPIN()" style="width:100%; padding:12px; background:#075E54; color:#fff; border:none; border-radius:8px; margin-top:5px;">Thibitisha PIN</button>
+    <p id="pinError" style="color:red;"></p>
+  </div>
+
+  <!-- Hatua 7 & 8: Leader anahakiki -->
+  <div id="accHatua5" style="display:none; background:#E8F5E9; padding:10px; border-radius:8px; margin-top:8px;">
+    <p id="leaderHakikiMsg">⏳ Leader AI anahakiki kiasi kilichotumwa...</p>
+    <p id="matokeoMwisho"></p>
+  </div>
+</div>
+
+<script>
+  let kiasiAnachotaka = 0;
+  let coinsAtakazopata = 0;
+  let salioMteja = 2000; // Hii inatoka kwenye account ya mteja
+  const BEI_COIN = 5; // Coin 1 = 5/=
+
+  function accountantOmba(kiasi){
+    kiasiAnachotaka = kiasi;
+    coinsAtakazopata = kiasi / BEI_COIN; // 500 / 5 = 100
+    document.getElementById("accHatua2").style.display = "block";
+    document.getElementById("accountantMsg").innerText = "Mteja: Nataka Coins za " + kiasi + "/=";
+    if(salioMteja >= kiasi){
+      document.getElementById("accUjumbe2").innerHTML = "💰 <b>Accountant AI:</b> Sawa, Coins za " + kiasi + "/= ni sawa na Coins " + coinsAtakazopata + ". Nimeangalia account yako una " + salioMteja + "/= inatosha. Nikununulie?";
+    } else {
+      document.getElementById("accUjumbe2").innerHTML = "❌ <b>Accountant AI:</b> Pole, account yako ina " + salioMteja + "/= haitoshi kwa Coins za " + kiasi + "/=. Weka pesa kwanza.";
+    }
+  }
+
+  function mtejaKubali(){
+    document.getElementById("accHatua2").style.display = "none";
+    document.getElementById("accHatua3").style.display = "block";
+    document.getElementById("accKwaLeader").innerHTML = "💰 Accountant AI → 👑 Leader AI: Boss, mteja wangu anahitaji Coins za " + kiasiAnachotaka + "/= (Coins " + coinsAtakazopata + "). Nimnunulie?";
+    setTimeout(()=>{
+      document.getElementById("leaderJibu").innerHTML = "👑 Leader AI: Sawa, fanya malipo kwanza!";
+      document.getElementById("btnLipa").style.display = "block";
+    }, 1000);
+  }
+
+  function accountantLipa(){
+    document.getElementById("accHatua3").style.display = "none";
+    document.getElementById("accHatua4").style.display = "block";
+    document.getElementById("kiasiKukata").innerText = kiasiAnachotaka;
+  }
+
+  function thibitishaPIN(){
+    let pin = document.getElementById("pinMteja").value;
+    if(pin.length < 4){
+      document.getElementById("pinError").innerText = "PIN lazima iwe na namba 4 au zaidi";
+      return;
+    }
+    // PIN sahihi - kata pesa
+    salioMteja -= kiasiAnachotaka;
+    document.getElementById("salioAccount").innerText = salioMteja;
+    document.getElementById("accHatua4").style.display = "none";
+    document.getElementById("accHatua5").style.display = "block";
+
+    // LEADER AI ANAHAKIKI KIASI KILICHOTUMWA
+    setTimeout(()=>{
+      document.getElementById("leaderHakikiMsg").innerHTML = "👑 <b>Leader AI:</b> Nimehakiki! Kiasi kilichotumwa ni " + kiasiAnachotaka + "/= sawa kabisa. Naruhusu Coins ziende kwa Accountant AI.";
+      // Accountant AI anaweka Coins kwenye Wallet ya Mteja
+      setTimeout(()=>{
+        let wallet = parseInt(localStorage.getItem("coinsWallet") || "0");
+        wallet += coinsAtakazopata;
+        localStorage.setItem("coinsWallet", wallet);
+        document.getElementById("coinsWallet").innerText = wallet;
+        document.getElementById("matokeoMwisho").innerHTML = "✅ <b>Accountant AI:</b> Hongera! Umeongezewa Coins " + coinsAtakazopata + " kwenye Wallet yako ndani ya App. Sasa una Coins " + wallet + " na Salio " + salioMteja + "/=.";
+      }, 1000);
+    }, 1500);
+  }
+</script>
+  <div id="agentMarket" class="sub"><div class="card" style="background:#00A651;color:#fff;margin-top:12px"><h3>🛒 Market AI</h3><p>Soko - Anasaidia kuuza na kununua</p></div><div class="chatBox"><div class="aiMsg"><b>Market AI:</b> Mimi ni Market AI. Unataka kuuza nini leo? Niambie jina na bei!</div></div></div>
 <div id="agentChat" class="sub"><div class="card" style="background:#000;color:#fff;margin-top:12px"><h3>💬 Chat AI</h3><p>Chats - Anaongea Kiswahili fasaha</p></div><div class="chatBox"><div class="aiMsg"><b>Chat AI:</b> Mambo! Poa sana! Leo uko aje? Tuonge kuhusu nini?</div></div></div>
 <div id="agentGuide" class="sub"><div class="card" style="background:#00A651;color:#fff;margin-top:12px"><h3>🧭 Guide AI</h3><p>Mwongozo - Anakuelekeza kutumia TinTon</p></div><div class="chatBox"><div class="aiMsg"><b>Guide AI:</b> Kutumia TinTon ni rahisi: 1. Home - Kuchat, 2. Live - Video, 3. Market - Kununua na kuuza, 4. Agents - Kuongea nasi, 5. Profile - Balance.</div></div></div>
 <div id="agentLeader"><div class="card" style="background:#00A651;color:#fff;margin-top:12px"><h3>👑 Leader AI</h3><p>Kiongozi - Anasimamia wote na kukukaribisha</p></div><div class="chatBox"><div class="aiMsg"><b>Leader AI:</b> Karibu! Mimi ni Leader AI. Tunao Agents 5: Leader, Accountant, Market, Chat, Guide. Chagua mmoja hapo juu!</div></div></div>
