@@ -80,8 +80,128 @@ input,select{width:100%;padding:12px;border-radius:10px;border:2px solid #00A651
 <!-- PROFILE -->
 <div id="profile" class="page"><div style="height:90px;background:linear-gradient(to right,#00A651,#000);border-radius:12px;position:relative"><p style="position:absolute;top:8px;right:8px;color:#fff;font-size:11px;background:rgba(0,0,0,.4);padding:4px 8px;border-radius:10px">TinTon Hub • Made in Tanzania 🇹🇿</p></div><div style="display:flex;justify-content:space-between;align-items:flex-end;margin-top:-28px;padding:0 8px"><div style="width:80px;height:80px;background:#00A651;color:#fff;border-radius:50%;border:4px solid #fff;display:flex;align-items:center;justify-content:center;font-size:36px;font-weight:bold">N</div><a href="#profile" class="btnBlack" style="width:auto;padding:8px 14px;border-radius:20px">Hariri Wasifu ✏️</a></div><h1 style="margin-top:8px">Nelson <span style="color:#3B82F6">✓</span></h1><p style="color:#666">@nelson • Mwanza</p><p style="font-size:14px">Designer wa Tanzania 🇹🇿 | Mwanza</p><div style="display:flex;gap:18px;margin:12px 0"><div><b>1.2K</b> Wafuasi</div><div><b>340</b> Ninaowafuata</div><div><b>5.4K</b> Likes ❤️</div></div><a href="#profile" class="btn">+ Weka Status kutoka Gallery 📸</a><div class="card" style="background:#000;color:#fff;text-align:center;margin-top:10px"><p>Your Balance</p><h1 style="font-size:32px">TSh 2,400</h1><p>12 Coins • 1 Coin = TSh 200</p><p style="font-size:13px">🇹🇿 Tanzania Tu • M-Pesa / Tigo / Airtel / HaloPesa</p></div><h3>Withdraw</h3><a href="#profile" class="btn" style="background:#ccc">Fikisha TSh 5,000 Kwanza (2,400 / 5,000)</a><h3 style="margin-top:12px">My Transactions</h3><div class="card" style="display:flex;justify-content:space-between"><div><b>Rewards - Ads 25</b><p style="font-size:12px;color:#666">Leo</p></div><b style="color:#00A651">+ TSh 200</b></div><div class="card" style="display:flex;justify-content:space-between"><div><b>Daily Login</b><p style="font-size:12px;color:#666">Jana</p></div><b style="color:#00A651">+5 Points</b></div><div class="card" style="display:flex;justify-content:space-between"><div><b>Kutoa - M-Pesa 076XXXXXXX</b><p style="font-size:12px;color:#666">Wiki iliyopita</p></div><b style="color:red">- TSh 5,000</b></div><h3>Buy Coins</h3><div class="card" style="display:flex;justify-content:space-between"><b>5 Coins</b><a href="#profile" class="btn" style="width:auto;padding:8px 14px">TZS 1,000</a></div><div class="card" style="display:flex;justify-content:space-between"><b>25 Coins ⭐ Maarufu</b><a href="#profile" class="btn" style="width:auto;padding:8px 14px">TZS 5,000</a></div><a href="#login" class="btn" style="background:#ff3b30">Toka / Logout 🚪</a></div>
 
-<!-- ADMIN -->
-<div id="admin" class="page"><h2>👑 Admin - Boss wa TinTon</h2><p>Karibu Boss Nelson Mwasha! Hapa ndipo unapofundisha Agents maneno mapya!</p><div class="card" style="background:#00A651;color:#fff"><h3>📚 Fundisha Agents Neno Jipya</h3><p style="font-size:13px">Ukiongeza hapa, Agents wote 5 wanajifunza mara moja!</p><input placeholder="Neno jipya - mf: chapati"><input placeholder="Maana yake - mf: Chapati ni chakula kitamu!"><a href="#admin" class="btnBlack">Fundisha Agents Sasa!</a></div><div class="flex"><a href="#admin" class="chip">📚 Ona Library</a><a href="#admin" class="chip">🧠 Waliyojifunza</a><a href="#admin" class="chip">♾️ Kumbukumbu Milele</a></div><p style="font-size:12px;text-align:center;margin-top:12px">Nelson Mwasha - Moshi, Kilimanjaro - Kukulia Arusha - App imetengenezwa Arusha</p></div>
+<!-- ADMIN - BOSS TU, IMEFUNGWA KWA PASSWORD -->
+<div id="admin" class="page">
+  <h2>👑 Admin - Boss wa TinTon</h2>
+
+  <!-- 1. SEHEMU YA KUFUNGA - KAMA MTU HAJUI PASSWORD HAINGII -->
+  <div id="adminLogin" style="background:#fff; padding:15px; border-radius:12px; border:2px solid #075E54;">
+    <p><b>Sehemu Hii Ni Ya Mmiliki Tu</b><br>Ingiza Password kuingia</p>
+    <input id="adminPassInput" type="password" placeholder="Ingiza Password ya Admin" style="width:100%; padding:12px; margin:8px 0;">
+    <button onclick="ingiaAdmin()" style="width:100%; padding:12px; background:#075E54; color:white; border:none; border-radius:8px;">Ingia Admin</button>
+    <p id="adminError" style="color:red; font-weight:bold;"></p>
+  </div>
+
+  <!-- 2. NDANI YA ADMIN - INAONEKANA BAADA YA PASSWORD SAHIHI TU -->
+  <div id="adminPanel" style="display:none">
+    <p>Karibu Boss Nelson Mwasha! Hapa ndipo unapofundisha Agents maneno mapya!</p>
+
+    <!-- BADILISHA PASSWORD MUDA WOWOTE -->
+    <div style="background:#FFF3CD; padding:12px; border-radius:10px; margin:10px 0;">
+      <b>🔐 Badilisha Password</b><br>
+      <input id="newPassInput" type="password" placeholder="Password Mpya" style="width:100%; padding:10px; margin:5px 0;">
+      <button onclick="badilishaPassword()" style="background:#000; color:#fff; padding:10px; width:100%; border-radius:8px;">Badilisha Password Sasa</button>
+      <p id="passMsg" style="color:green;"></p>
+    </div>
+
+    <!-- FUNDISHA AGENTS - IKO KAMA KAWIDA -->
+    <div style="background:#00A884; padding:15px; border-radius:12px; color:white;">
+      <b>📚 Fundisha Agents Neno Jipya</b><br>
+      <input id="nenoJipya" placeholder="Neno jipya - mf: chapati" style="width:100%; padding:10px; margin:5px 0;">
+      <input id="maanaYake" placeholder="Maana yake - mf: Chapati ni chakula kitamu!" style="width:100%; padding:10px; margin:5px 0;">
+      <button onclick="fundisha()" style="width:100%; padding:12px; background:#000; color:white; border-radius:8px;">Fundisha Agents Sasa!</button>
+    </div>
+
+    <div style="display:flex; gap:8px; margin:10px 0;">
+      <button style="flex:1; padding:10px; border-radius:20px;">📚 Ona Library</button>
+      <button style="flex:1; padding:10px; border-radius:20px;">🧠 Waliyojifunza</button>
+    </div>
+    <button style="width:100%; padding:10px; border-radius:20px;">♾️ Kumbukumbu Milele</button>
+
+    <!-- 3. ORODHA YA WATUMIAJI WOTE WA TINTON -->
+    <h3>👥 Watumiaji Wote Wa TinTon (<span id="idadiWatumiaji">0</span>)</h3>
+    <input id="tafutaMtumiaji" placeholder="Tafuta jina au namba..." oninput="tafutaMtumiaji()" style="width:100%; padding:10px; margin:5px 0;">
+    <div id="orodhaWatumiaji" style="background:#fff; border-radius:10px; padding:10px;">
+      <!-- Watumiaji wataonekana hapa kiotomatiki -->
+      <p>⏳ Inapakia watumiaji...</p>
+    </div>
+
+    <button onclick="tokaAdmin()" style="width:100%; margin-top:15px; padding:12px; background:red; color:white; border:none; border-radius:8px;">Toka Admin</button>
+  </div>
+</div>
+
+<script>
+  // PASSWORD YA KWANZA - UTAIBADILISHA BAADAYE NDANI YA APP
+  // Imehifadhiwa kwenye simu yako, sio kwenye code ya watu wengine
+  let adminPassword = localStorage.getItem("tinton_admin_pass") || "Nelson2026";
+
+  function ingiaAdmin(){
+    let pass = document.getElementById("adminPassInput").value;
+    if(pass === adminPassword){
+      document.getElementById("adminLogin").style.display = "none";
+      document.getElementById("adminPanel").style.display = "block";
+      document.getElementById("adminError").innerText = "";
+      onyeshaWatumiaji(); // Pakia orodha ya watumiaji
+    } else {
+      document.getElementById("adminError").innerText = "❌ Password si sahihi! Wewe si Boss.";
+    }
+  }
+
+  function badilishaPassword(){
+    let mpya = document.getElementById("newPassInput").value;
+    if(mpya.length < 4){
+      alert("Password mpya iwe na herufi 4 au zaidi");
+      return;
+    }
+    adminPassword = mpya;
+    localStorage.setItem("tinton_admin_pass", mpya);
+    document.getElementById("passMsg").innerText = "✅ Password imebadilishwa! Kuanzia sasa tumia password mpya.";
+    document.getElementById("newPassInput").value = "";
+  }
+
+  function tokaAdmin(){
+    document.getElementById("adminPanel").style.display = "none";
+    document.getElementById("adminLogin").style.display = "block";
+    document.getElementById("adminPassInput").value = "";
+  }
+
+  // ORODHA YA WATUMIAJI - INATOA KUTOKA KWENYE WATUMIAJI WALIOJIANDIKISHA
+  let watumiajiWote = JSON.parse(localStorage.getItem("tinton_users") || "[]");
+  // Mfano kama hakuna watumiaji bado
+  if(watumiajiWote.length === 0){
+    watumiajiWote = [
+      {jina:"Juma - Moshi", namba:"255754111222", coins:120, status:"Online"},
+      {jina:"Neema - Arusha", namba:"255765333444", coins:50, status:"Offline"},
+      {jina:"Baraka - Dar", namba:"255688555666", coins:300, status:"Online"}
+    ];
+  }
+
+  function onyeshaWatumiaji(){
+    let div = document.getElementById("orodhaWatumiaji");
+    document.getElementById("idadiWatumiaji").innerText = watumiajiWote.length;
+    div.innerHTML = watumiajiWote.map((u, i) => `
+      <div style="border-bottom:1px solid #eee; padding:8px 0; display:flex; justify-content:space-between;">
+        <div><b>${u.jina}</b><br><small>${u.namba} - ${u.status}</small></div>
+        <div style="text-align:right;"><b>${u.coins} Coins</b><br><button onclick="futaMtumiaji(${i})" style="color:red; border:none; background:none;">Futa</button></div>
+      </div>
+    `).join("");
+  }
+
+  function tafutaMtumiaji(){
+    let s = document.getElementById("tafutaMtumiaji").value.toLowerCase();
+    let div = document.getElementById("orodhaWatumiaji");
+    let waliopatikana = watumiajiWote.filter(u => u.jina.toLowerCase().includes(s) || u.namba.includes(s));
+    div.innerHTML = waliopatikana.map(u => `<p><b>${u.jina}</b> - ${u.namba} - ${u.coins} Coins</p>`).join("") || "<p>Hakuna mtumiaji</p>";
+  }
+
+  function futaMtumiaji(i){
+    if(confirm("Unataka kumfuta mtumiaji huyu?")){
+      watumiajiWote.splice(i,1);
+      localStorage.setItem("tinton_users", JSON.stringify(watumiajiWote));
+      onyeshaWatumiaji();
+    }
+  }
+  </script>
 
 <!-- BOTTOM BUTTONS - LINK TU -->
 <div class="nav"><a href="#home">🏠 Home</a><a href="#chats">💬 Chats</a><a href="#groups">👥 Groups</a><a href="#agents">🤖 AI</a><a href="#admin">👑 Admin</a></div>
